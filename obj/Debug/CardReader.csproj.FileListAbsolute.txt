@@ -4,3 +4,9 @@ E:\OneDrive\TAN\Code\CSharp\CardReader\obj\Debug\CardReader.csproj.AssemblyRefer
 E:\OneDrive\TAN\Code\CSharp\CardReader\obj\Debug\CardReader.csproj.CoreCompileInputs.cache
 E:\OneDrive\TAN\Code\CSharp\CardReader\obj\Debug\CardReader.dll
 E:\OneDrive\TAN\Code\CSharp\CardReader\obj\Debug\CardReader.pdb
+D:\Code\CardReader\bin\Debug\CardReader.dll
+D:\Code\CardReader\bin\Debug\CardReader.pdb
+D:\Code\CardReader\obj\Debug\CardReader.csproj.AssemblyReference.cache
+D:\Code\CardReader\obj\Debug\CardReader.csproj.CoreCompileInputs.cache
+D:\Code\CardReader\obj\Debug\CardReader.dll
+D:\Code\CardReader\obj\Debug\CardReader.pdb
