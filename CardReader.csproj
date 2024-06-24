@@ -44,6 +44,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BaseObj.cs" />
+    <Compile Include="CardInfo.cs" />
     <Compile Include="PUA310M2.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PUA310M2_Module.cs" />

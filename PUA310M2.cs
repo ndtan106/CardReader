@@ -24,7 +24,7 @@ namespace CardReader
         private TextBox _txtReceive;
         private string mvarBaudRate;
         private bool mvarAntenna;
-        private string mvarSerialNumber;
+        private string mvarRawData;
         private string mvarCardType;
         private string SendCmd;
         private string tResult;
@@ -98,10 +98,10 @@ namespace CardReader
             set => this.mvarGetOutBuffer = Conversions.ToString(value);
         }
 
-        public object GetSerialNumber
+        public object GetRawData
         {
-            get => (object)this.mvarSerialNumber;
-            set => this.mvarSerialNumber = Conversions.ToString(value);
+            get => (object)this.mvarRawData;
+            set => this.mvarRawData = Conversions.ToString(value);
         }
 
         public object GetBlockData
@@ -201,7 +201,7 @@ namespace CardReader
                 this.tResult = "";
                 this.BufferData = "";
                 this.mvarCommand = cmd;
-                this.mvarSerialNumber = "";
+                this.mvarRawData = "";
                 this.Serial_Comm.ReadTimeout = checked((int)Timing);
                 this.Serial_Comm.Write(cmd);
                 this.mvarGetOutBuffer = cmd;
@@ -353,7 +353,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(300);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     if (Strings.InStr(this.tResult, this.mvarDevice_Address + "0403" + tData + this.LRC) > 0)
                     {
                         flag = true;
@@ -385,11 +385,11 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(300);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     flag = Strings.InStr(this.tResult, NewRAD + "040C" + NewRAD) > 0;
                 }
                 this.BufferData = "";
-                this.mvarSerialNumber = "";
+                this.mvarRawData = "";
             }
             catch (Exception ex)
             {
@@ -413,11 +413,11 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(300);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     flag = Strings.InStr(this.tResult, this.mvarDevice_Address + "0811" + SectorN + BlockN + "00") > 0;
                 }
                 this.BufferData = "";
-                this.mvarSerialNumber = "";
+                this.mvarRawData = "";
             }
             catch (Exception ex)
             {
@@ -440,11 +440,11 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(300);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     flag = Strings.InStr(this.tResult, this.mvarDevice_Address + "040F00") > 0;
                 }
                 this.BufferData = "";
-                this.mvarSerialNumber = "";
+                this.mvarRawData = "";
             }
             catch (Exception ex)
             {
@@ -467,7 +467,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     if (this.tResult.Length >= 16)
                         str = Strings.Mid(this.tResult, checked(Strings.InStr(this.tResult, "0B") + 2), 8);
                 }
@@ -495,7 +495,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     str = Strings.InStr(this.tResult, this.mvarDevice_Address + "040E00") <= 0 ? Conversions.ToString(false) : Conversions.ToString(true);
                 }
             }
@@ -522,7 +522,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     str = Strings.InStr(this.tResult, this.mvarDevice_Address + "040E01") <= 0 ? Conversions.ToString(false) : Conversions.ToString(true);
                 }
             }
@@ -549,7 +549,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     str = Strings.InStr(this.tResult, this.mvarDevice_Address + "041000") <= 0 ? Conversions.ToString(false) : Conversions.ToString(true);
                 }
             }
@@ -576,7 +576,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     str = Strings.InStr(this.tResult, this.mvarDevice_Address + "041001") <= 0 ? Conversions.ToString(false) : Conversions.ToString(true);
                 }
             }
@@ -608,7 +608,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     if (Operators.CompareString(this.tResult, "", false) != 0)
                     {
                         str1 = this.tResult;
@@ -638,7 +638,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     if (Operators.CompareString(this.tResult, "", false) != 0)
                         str = this.tResult;
                 }
@@ -672,7 +672,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(300);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     flag = this.CheckResult(this.tResult);
                 }
             }
@@ -696,8 +696,8 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(500);
-                    this.tResult = this.mvarSerialNumber;
-                    flag = Operators.CompareString(Strings.Mid(this.mvarSerialNumber, checked(Strings.InStr(this.mvarSerialNumber, "\u0002") + 9), 2), "00", false) == 0;
+                    this.tResult = this.mvarRawData;
+                    flag = Operators.CompareString(Strings.Mid(this.mvarRawData, checked(Strings.InStr(this.mvarRawData, "\u0002") + 9), 2), "00", false) == 0;
                 }
             }
             catch (Exception ex)
@@ -743,11 +743,11 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(500);
-                    str = this.mvarSerialNumber;
+                    str = this.mvarRawData;
                     int num = Strings.InStr(str, "\u0002");
                     if (num > 0 && Conversion.Val(Strings.Mid(str, checked(num + 3), 2)) == 4.0)
                         this.CheckError(Conversions.ToInteger(Strings.Mid(str, checked(num + 7), 2)));
-                    this.mvarSerialNumber = "";
+                    this.mvarRawData = "";
                 }
             }
             catch (Exception ex)
@@ -770,7 +770,7 @@ namespace CardReader
           string mValue)
         {
             string str = "";
-            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarSerialNumber) == 5.0))
+            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarRawData) == 5.0))
             {
                 this.LRC = PUA310M2_Module.CheckSum("07", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + mValue);
                 this.SendCmd = "\u0002001C07" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + mValue + this.LRC + "\u0003";
@@ -786,7 +786,7 @@ namespace CardReader
           string mValue)
         {
             string str = "";
-            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarSerialNumber) == 5.0))
+            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarRawData) == 5.0))
             {
                 this.LRC = PUA310M2_Module.CheckSum("08", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(mValue, 5));
                 this.SendCmd = "\u0002001C08" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(mValue, 5) + this.LRC + "\u0003";
@@ -802,7 +802,7 @@ namespace CardReader
           string mValue)
         {
             string str = "";
-            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarSerialNumber) == 5.0))
+            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarRawData) == 5.0))
             {
                 this.LRC = PUA310M2_Module.CheckSum("09", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(mValue, 5));
                 this.SendCmd = "\u0002001A09" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(mValue, 4) + this.LRC + "\u0003";
@@ -817,7 +817,7 @@ namespace CardReader
           string AuthenticationKey)
         {
             string str = "";
-            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarSerialNumber) == 5.0))
+            if (!(Conversions.ToDouble(this.mvarCardType) == 4.0 | Conversions.ToDouble(this.mvarRawData) == 5.0))
             {
                 this.LRC = PUA310M2_Module.CheckSum("0A", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12));
                 this.SendCmd = "\u000200140A" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + this.LRC + "\u0003";
@@ -836,7 +836,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     int num = Strings.InStr(this.tResult, "\u0002");
                     if (num > 0 & this.tResult.Length >= 10)
                     {
@@ -873,7 +873,7 @@ namespace CardReader
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
-                    this.tResult = this.mvarSerialNumber;
+                    this.tResult = this.mvarRawData;
                     scanMode = !(Strings.InStr(this.tResult, "\u0002") > 0 & this.tResult.Length >= 10) ? "" : Conversions.ToString((object)Strings.Mid(this.tResult, 8, 2));
                 }
             }
@@ -938,8 +938,8 @@ namespace CardReader
                     return;
                 Thread.Sleep(100);
                 this.BufferData += this.Serial_Comm.ReadExisting();
-                this.mvarSerialNumber = this.BufferData;
-                if (!this.CheckSerialNo(this.mvarSerialNumber))
+                this.mvarRawData = this.BufferData;
+                if (!this.CheckSerialNo(this.mvarRawData))
                     return;
                 this.BufferData = "";
             }

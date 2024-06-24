@@ -12,7 +12,7 @@ using System.Windows.Forms;
 namespace CardReader
 {
     [StandardModule]
-    internal sealed class PUA310M2_Module
+    public class PUA310M2_Module
     {
         [AccessedThroughProperty("RW310")]
         private static PUA310M2 _RW310;
