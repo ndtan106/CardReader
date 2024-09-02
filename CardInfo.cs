@@ -8,5 +8,8 @@ namespace CardReader
 {
     public class CardInfo
     {
+        public int CardType { get; set; }
+        public string CardSerial { get; set; }
+        public List<string> CardData { get; set; }
     }
 }

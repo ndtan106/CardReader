@@ -74,7 +74,7 @@ namespace CardReader
                     int Start = 1;
                     while (Start <= length)
                     {
-                        str = str + "[" + PUA310M2_Module.Fstr(Conversion.Hex(Strings.Asc(Strings.Mid(tMsg, Start, 1))), 2) + "]";
+                        str = str + "[" + PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex(Strings.Asc(Strings.Mid(tMsg, Start, 1))), 2) + "]";
                         checked { ++Start; }
                     }
                     ascii = str;
@@ -160,7 +160,7 @@ namespace CardReader
                     Number ^= Strings.Asc(Strings.Mid(str2, Start, 1));
                     checked { ++Start; }
                 }
-                str1 = PUA310M2_Module.Fstr(Conversion.Hex(Number).ToString(), 2);
+                str1 = PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex(Number).ToString(), 2) ;
             }
             catch (Exception ex)
             {
@@ -189,7 +189,7 @@ namespace CardReader
                     do
                     {
                         string str3 = Strings.Mid(Sn, checked(num * 2 - 1), 2);
-                        str2 += Conversions.ToString(Strings.Chr(checked((int)Math.Round(Conversion.Val("&H" + str3)))));
+                        str2 += Conversions.ToString(Strings.Chr(checked((int)Math.Round(Microsoft.VisualBasic.Conversion.Val("&H" + str3)))));
                         checked { ++num; }
                     }
                     while (num <= 4);

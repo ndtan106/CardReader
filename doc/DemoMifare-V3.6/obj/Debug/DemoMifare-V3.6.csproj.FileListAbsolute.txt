@@ -1,0 +1,6 @@
+E:\OneDrive\TAN\Code\CSharp\CardReader\doc\DemoMifare-V3.6\obj\Debug\DemoMifare-V3.6.csproj.AssemblyReference.cache
+E:\OneDrive\TAN\Code\CSharp\CardReader\doc\DemoMifare-V3.6\obj\Debug\DemoMifare.frmKey.resources
+E:\OneDrive\TAN\Code\CSharp\CardReader\doc\DemoMifare-V3.6\obj\Debug\DemoMifare.Resources.resources
+E:\OneDrive\TAN\Code\CSharp\CardReader\doc\DemoMifare-V3.6\obj\Debug\DemoMifare.frmMain.resources
+E:\OneDrive\TAN\Code\CSharp\CardReader\doc\DemoMifare-V3.6\obj\Debug\DemoMifare-V3.6.csproj.GenerateResource.cache
+E:\OneDrive\TAN\Code\CSharp\CardReader\doc\DemoMifare-V3.6\obj\Debug\DemoMifare-V3.6.csproj.CoreCompileInputs.cache

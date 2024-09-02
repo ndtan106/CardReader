@@ -46,6 +46,7 @@ namespace CardReader
             this.Timer1 = new System.Timers.Timer();
             this.txtReceive = new TextBox();
             this.LRC = "";
+            this.OldValue = "";
         }
 
         public virtual SerialPort Serial_Comm
@@ -98,7 +99,7 @@ namespace CardReader
             set => this.mvarGetOutBuffer = Conversions.ToString(value);
         }
 
-        public object GetRawData
+        public object RawData
         {
             get => (object)this.mvarRawData;
             set => this.mvarRawData = Conversions.ToString(value);
@@ -224,6 +225,7 @@ namespace CardReader
             get => this.mvarCurrentValue;
             set
             {
+                 this.mvarCurrentValue = value;
             }
         }
 
@@ -232,6 +234,7 @@ namespace CardReader
             get => this.mvarOldValue;
             set
             {
+                this.mvarOldValue= value;
             }
         }
 
@@ -604,7 +607,7 @@ namespace CardReader
             {
                 string str2 = PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 4) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12);
                 this.LRC = PUA310M2_Module.CheckSum("05", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 4) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12));
-                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Conversion.Hex(checked(str2.Length + 2)), 2) + "05" + str2 + this.LRC + "\u0003";
+                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex(checked(str2.Length + 2)), 2) + "05" + str2 + this.LRC + "\u0003";
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
@@ -634,7 +637,7 @@ namespace CardReader
             try
             {
                 this.LRC = PUA310M2_Module.CheckSum("05", Page);
-                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Conversion.Hex(checked(Page.Length + 2)), 2) + "05" + Page + this.LRC + "\u0003";
+                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex(checked(Page.Length + 2)), 2) + "05" + Page + this.LRC + "\u0003";
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(1000);
@@ -666,9 +669,9 @@ namespace CardReader
             {
                 if (Operators.CompareString(KeyType, "", false) == 0)
                     KeyType = "0A";
-                Block = Conversions.ToString(Conversion.Val(Block));
-                this.LRC = PUA310M2_Module.CheckSum("06", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Conversion.Hex((object)Conversion.Val(Block)), 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(wData, 32));
-                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Conversion.Hex(("06" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(wData, 32)).Length), 2) + "06" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(wData, 32) + this.LRC + "\u0003";
+                Block = Conversions.ToString(Microsoft.VisualBasic.Conversion.Val(Block));
+                this.LRC = PUA310M2_Module.CheckSum("06", PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex((object)Microsoft.VisualBasic.Conversion.Val(Block)), 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(wData, 32));
+                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex(("06" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(wData, 32)).Length), 2) + "06" + PUA310M2_Module.Fstr(Sector, 2) + PUA310M2_Module.Fstr(Block, 2) + PUA310M2_Module.Fstr(KeyType, 2) + PUA310M2_Module.Fstr(AuthenticationKey, 12) + PUA310M2_Module.Fstr(wData, 32) + this.LRC + "\u0003";
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(300);
@@ -692,7 +695,7 @@ namespace CardReader
             try
             {
                 this.LRC = PUA310M2_Module.CheckSum("06", PUA310M2_Module.Fstr(Page, 2) + PUA310M2_Module.Fstr(Data, 8));
-                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Conversion.Hex(("06" + PUA310M2_Module.Fstr(Page, 2) + PUA310M2_Module.Fstr(Data, 8)).Length), 2) + "06" + PUA310M2_Module.Fstr(Page, 2) + PUA310M2_Module.Fstr(Data, 8) + this.LRC + "\u0003";
+                this.SendCmd = "\u0002" + this.mvarDevice_Address + PUA310M2_Module.Fstr(Microsoft.VisualBasic.Conversion.Hex(("06" + PUA310M2_Module.Fstr(Page, 2) + PUA310M2_Module.Fstr(Data, 8)).Length), 2) + "06" + PUA310M2_Module.Fstr(Page, 2) + PUA310M2_Module.Fstr(Data, 8) + this.LRC + "\u0003";
                 if (this.SendCommand(this.SendCmd, Timing))
                 {
                     Thread.Sleep(500);
@@ -745,7 +748,7 @@ namespace CardReader
                     Thread.Sleep(500);
                     str = this.mvarRawData;
                     int num = Strings.InStr(str, "\u0002");
-                    if (num > 0 && Conversion.Val(Strings.Mid(str, checked(num + 3), 2)) == 4.0)
+                    if (num > 0 && Microsoft.VisualBasic.Conversion.Val(Strings.Mid(str, checked(num + 3), 2)) == 4.0)
                         this.CheckError(Conversions.ToInteger(Strings.Mid(str, checked(num + 7), 2)));
                     this.mvarRawData = "";
                 }
@@ -992,7 +995,7 @@ namespace CardReader
                 }
                 else
                 {
-                    int num = Operators.CompareString(this.mvarDevice_Address, "00", false) != 0 ? checked((int)Math.Round(Conversion.Val("&H" + Strings.Mid(strResponse, Strings.InStr(strResponse, "\u0002") + 3, 2)))) : checked((int)Math.Round(Conversion.Val("&H" + Strings.Mid(strResponse, Strings.InStr(strResponse, "\u0002") + 1, 4))));
+                    int num = Operators.CompareString(this.mvarDevice_Address, "00", false) != 0 ? checked((int)Math.Round(Microsoft.VisualBasic.Conversion.Val("&H" + Strings.Mid(strResponse, Strings.InStr(strResponse, "\u0002") + 3, 2)))) : checked((int)Math.Round(Microsoft.VisualBasic.Conversion.Val("&H" + Strings.Mid(strResponse, Strings.InStr(strResponse, "\u0002") + 1, 4))));
                     string String2_1 = "404";
                     string String2_2 = "505";
                     if (strResponse.Length >= 12)
@@ -1004,7 +1007,7 @@ namespace CardReader
                             flag = true;
                         }
                         else if (Versioned.IsNumeric((object)str))
-                            this.CheckError(Conversions.ToInteger(Conversion.Int((object)str)));
+                            this.CheckError(Conversions.ToInteger(Microsoft.VisualBasic.Conversion.Int((object)str)));
                         else
                             this.CheckError(9);
                         if (Strings.InStr(strResponse, String2_1) > 0)
